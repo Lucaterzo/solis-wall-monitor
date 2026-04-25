@@ -1,0 +1,13 @@
+# Local/private deployment configuration.
+config/*.local.env
+
+# Local agent/editor state and private work archives.
+.cursor/
+archive/
+
+# Generated media/assets can be added intentionally later.
+assets/
+
+# Runtime caches.
+__pycache__/
+*.pyc

@@ -1,0 +1,18 @@
+# Incolla sotto in ~/.ssh/config (o con Include)
+#
+# La chiave ~/.ssh/tvbox è abbinata a **admin** (authorized_keys sotto /home/admin).
+# C’è IdentitiesOnly per non far provare ad ssh altre chiavi (altrimenti chiede password).
+
+Host box tvbox.local
+    HostName tvbox.local
+    User admin
+    IdentityFile ~/.ssh/tvbox
+    IdentitiesOnly yes
+
+Host 192.168.5.248
+    User admin
+    IdentityFile ~/.ssh/tvbox
+    IdentitiesOnly yes
+
+# Se serve root con la stessa chiave, anche /root/.ssh/authorized_keys può contenere
+# la stessa riga: duplica l’Host con User root oppure:  ssh -i ~/.ssh/tvbox root@box

@@ -37,6 +37,29 @@ This repo is designed for **manual-first** SolisCloud setups:
 
 ## Quick start
 
+If your TV box is still running Android or booting from a fresh microSD image, start here:
+
+```text
+docs/AMLOGIC_SETUP.md
+```
+
+Short version:
+
+1. Download a Debian image for Amlogic TV boxes from `devmfc/debian-on-amlogic`.
+2. Flash it to a microSD card.
+3. Boot the Amlogic box from microSD.
+4. Use the image helper `/root/wifi-connect.sh` to join Wi‑Fi, if present.
+5. Install to internal eMMC with `/root/aml-install-to-emmc.sh`, if present.
+6. Remove the microSD, boot from eMMC, then run this project’s restore step.
+
+After Debian and SSH are working:
+
+```bash
+./solis-monitor.sh restore --restart-x
+```
+
+Then use the Solis workflow:
+
 1) **Open SolisCloud and login (automation disabled):**
 
 ```bash
@@ -64,7 +87,7 @@ If you use `./open-page.sh` for any non-Solis page, the page opens normally and 
 | **`./open-page.sh`** | From your Mac: open a URL on the TV box (SSH to `box`). Supports `--login` / `--monitor`; helpers only run for configured Solis URLs. Use `-boot` to persist across reboots. |
 | **`./solis-monitor.sh`** | Restore a known-good configuration snapshot to a new box (installs scripts into `/usr/local/bin`, updates `.xinitrc`, installs the env config, initializes the kiosk mode file). |
 
-Step-by-step guide: **`docs/USAGE.md`**. Hardware build notes: **`docs/HARDWARE.md`**. Adaptation guide: **`docs/ADAPTING.md`**. Docs index: **`docs/INDEX.md`**.
+Step-by-step guide: **`docs/USAGE.md`**. Amlogic setup: **`docs/AMLOGIC_SETUP.md`**. Hardware build notes: **`docs/HARDWARE.md`**. Adaptation guide: **`docs/ADAPTING.md`**. Docs index: **`docs/INDEX.md`**.
 
 ## Configuration Profiles
 
@@ -95,5 +118,3 @@ See `docs/ADAPTING.md` for how to reuse the kiosk core with other dashboards.
 | **`docs/`** | System snapshot (`system-info.md`), troubleshooting notes, SSH config snippet. |
 | **`scripts/`** | System utilities (Wi‑Fi, Ethernet, TTY, Xorg) to run on the box or keep as reference. |
 | **`archive/`** | Zip archives of experiments / retired attempts. |
-
-Cursor agent workspace rule: `.cursor/rules/tvbox-remote-target.mdc`.

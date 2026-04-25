@@ -70,6 +70,7 @@ Deployment details: `deploy/solis-monitor/README.md`.
 
 ## More docs
 
+- Amlogic image, microSD boot, Wi‑Fi bootstrap, eMMC install: `docs/AMLOGIC_SETUP.md`
 - Hardware build, photos/STL layout: `docs/HARDWARE.md`
 - Adapting to other dashboards: `docs/ADAPTING.md`
 - Hardware / OS snapshot: `docs/system-info.md`
